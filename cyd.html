@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>饮品店门头设计AI · 高级设计师版</title>
+<style>
+*{
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family: "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #F0F9FF 0%, #E6F7FF 100%);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+/* 顶部大标题长条 - 饮品店专属清新蓝绿系 */
+.header{
+  width: 100%;
+  background: linear-gradient(90deg, #36BFFA, #20C997);
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(32, 201, 151, 0.15);
+}
+.header h1{
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.header p{
+  font-size: 16px;
+  opacity: 0.95;
+}
+/* 内容卡片 */
+.container{
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 45px 40px;
+  box-shadow: 0 10px 40px rgba(32, 201, 151, 0.08);
+}
+/* 输入提示 */
+.input-label{
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  text-align: left;
+  font-weight: 500;
+}
+/* 输入框 */
+.input-box{
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 16px;
+  border: 1px solid #DCDFE6;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+  margin-bottom: 22px;
+}
+.input-box:focus{
+  border-color: #20C997;
+  box-shadow: 0 0 0 4px rgba(32, 201, 151, 0.1);
+}
+/* 生成按钮 */
+.btn{
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(90deg, #36BFFA, #20C997);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(32, 201, 151, 0.2);
+}
+.btn:disabled{
+  background: #99E6D0;
+  cursor: not-allowed;
+  transform: none;
+}
+/* 结果区域 */
+.result{
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+.item{
+  background: #fff;
+  padding: 18px 22px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  font-size: 15px;
+  border-left: 5px solid #20C997;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.item-text{
+  flex: 1;
+}
+/* 复制按钮 */
+.copy-btn{
+  padding: 8px 14px;
+  background: #20C997;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.copy-btn:hover{
+  background: #19A77D;
+}
+/* 已复制永久灰色样式 */
+.copy-btn.copied{
+  background: #cccccc !important;
+  color: #666666 !important;
+  cursor: default !important;
+}
+/* 一键复制全部 */
+.copy-all-box{
+  text-align: center;
+  margin-top: 20px;
+}
+.copy-all-btn{
+  padding: 12px 24px;
+  background: #20C997;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.copy-all-btn:hover{
+  background: #19A77D;
+}
+</style>
+
+<!-- 顶部大标题 -->
+<div class="header">
+  <h1>🥤 饮品店门头设计AI · 高级设计师版</h1>
+  <p>专注茶饮/咖啡/果饮店门头 · 一键生成10组高传播性AI生图提示词</p>
+</div>
+
+<!-- 内容区 -->
+<div class="container">
+  <div class="input-label">在此输入你的需求（行业/店名/风格）：</div>
+  <input type="text" class="input-box" id="input" placeholder="例如：轻咖日记 咖啡店 极简清新 薄荷绿 亚克力发光字">
+  <button class="btn" onclick="go()" id="generateBtn">✨ 生成10组提示词</button>
+</div>
+
+<!-- 结果展示区 -->
+<div class="result" id="result"></div>
+
+<script>
+// 饮品店门头核心配置（完全匹配你的设计标准）
+const 饮品店配置 = {
+  核心风格: "年轻友好、轻松愉悦、高识别度、社交拍照属性强、干净有情绪不压迫、整体比例轻盈无厚重压街感、年轻生活方式感无强商业感",
+  材质库: [
+    "亚克力发光字", "吸塑发光字", "铝塑板底板", "喷漆金属板底板", 
+    "艺术涂料底板", "软膜灯箱局部装饰", "透光亚克力", "玻璃贴膜"
+  ],
+  灯光库: [
+    "明亮但不刺眼", "暖白均匀光源", "中性光柔和照明", "无炫光强对比",
+    "整体亮度偏高", "通透感明亮度强"
+  ],
+  色彩库: [
+    "奶白主色调", "浅绿低饱和配色", "薄荷绿单色强化", "浅咖简约配色",
+    "米黄温柔色调", "橙色活力配色", "粉色少女系配色"
+  ],
+  字体库: [
+    "圆润亲和力强字体", "简洁现代无衬线字体", "笔画干净高识别度字体",
+    "轻快易记字体", "适合年轻客群阅读字体"
+  ],
+  固定必含: "完整正立面、落地玻璃门、品牌名、广告语、产品海报、白天自然光、高辨识度、高对比配色、非摊位、非附墙、非临时结构",
+  负向语义: "非推车、非夜市临时铺、非挂靠招牌、非局部门头、无厚重压街感、无多色混杂廉价感、无强商业压迫感"
+}
+
+let 当前需求 = ''
+let 所有提示词 = []
+
+// 随机选取指定数量的元素
+function 随机取(arr, min, max) {
+  let count = Math.floor(Math.random() * (max - min + 1)) + min
+  let shuffled = [...arr].sort(() => Math.random() - 0.5)
+  return shuffled.slice(0, count).join('、')
+}
+
+// 生成单条饮品店门头提示词（严格匹配输出规则）
+function 生成单条(需求) {
+  let 材质 = 随机取(饮品店配置.材质库, 2, 3)
+  let 灯光 = 随机取(饮品店配置.灯光库, 1, 2)
+  let 色彩 = 随机取(饮品店配置.色彩库, 1, 2)
+  let 字体 = 随机取(饮品店配置.字体库, 1, 1)
+  
+  return `${饮品店配置.核心风格}，${需求}，${材质}，${灯光}，${色彩}，${字体}，信息少而准、品牌名核心+简洁品类说明、留白有设计感不过度商业化，${饮品店配置.固定必含}，${饮品店配置.负向语义}，门头正立面效果完全展示`
+}
+
+// 生成10组提示词
+function 生成10组(需求) {
+  var arr = []
+  for(var i=0;i<10;i++){
+    arr.push(生成单条(需求))
+  }
+  return arr
+}
+
+// 复制单条 - 点击后永久变灰
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied')
+  })
+}
+
+// 一键复制全部
+function copyAll() {
+  navigator.clipboard.writeText(所有提示词.join("\n\n")).then(() => {
+    alert("✅ 已复制全部 10 组饮品店门头提示词！")
+  })
+}
+
+// 核心生成逻辑
+function go() {
+  const btn = document.getElementById('generateBtn')
+  var val = document.getElementById('input').value.trim()
+  
+  if (!val) {
+    alert("请输入你的需求，例如：轻咖日记 咖啡店 极简清新 薄荷绿")
+    return
+  }
+
+  // 加载状态
+  btn.disabled = true
+  btn.innerText = "⏳ 正在生成..."
+
+  setTimeout(() => {
+    当前需求 = val
+    var list = 生成10组(当前需求)
+    所有提示词 = list
+    var html = ''
+    
+    // 渲染10组提示词
+    list.forEach((item, index) => {
+      html += `
+      <div class="item">
+        <div class="item-text">${index+1}. ${item}</div>
+        <button class="copy-btn" onclick="copyText('${item.replace(/'/g, '&apos;')}', this)">复制</button>
+      </div>`
+    })
+    
+    // 一键复制全部按钮
+    html += `
+    <div class="copy-all-box">
+      <button class="copy-all-btn" onclick="copyAll()">📋 一键复制全部10组</button>
+    </div>`
+    
+    document.getElementById('result').innerHTML = html
+    
+    // 恢复按钮状态
+    btn.disabled = false
+    btn.innerText = "✨ 生成10组提示词"
+  }, 600)
+}
+</script>
+</body>
+</html>
